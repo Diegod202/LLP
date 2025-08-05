@@ -1,0 +1,29 @@
+<script>
+    let vetor = new Array(7);
+
+    for (let i = 0; i < vetor.length; i++) {
+        let entrada = prompt("Digite um número inteiro para o índice " + (i + 1));
+        vetor[i] = parseInt(entrada);
+    }
+
+    let multiplosDe2 = [];
+    let multiplosDe3 = [];
+    let multiplosDe2e3 = [];
+
+    for (let i = 0; i < vetor.length; i++) {
+        if (vetor[i] % 2 === 0) {
+            multiplosDe2.push(vetor[i]);
+        }
+        if (vetor[i] % 3 === 0) {
+            multiplosDe3.push(vetor[i]);
+        }
+        if (vetor[i] % 2 === 0 && vetor[i] % 3 === 0) {
+            multiplosDe2e3.push(vetor[i]);
+        }
+    }
+
+    console.log("Números múltiplos de 2:", multiplosDe2);
+    console.log("Números múltiplos de 3:", multiplosDe3);
+    console.log("Números múltiplos de 2 e 3:", multiplosDe2e3);
+</script>
+

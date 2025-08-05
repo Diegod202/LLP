@@ -1,0 +1,28 @@
+<script>
+    let vetor = new Array(6);
+
+    for (let i = 0; i < vetor.length; i++) {
+        let entrada = prompt("Digite um número inteiro para o índice " + (i + 1));
+        vetor[i] = parseInt(entrada);
+    }
+
+    let pares = [];
+    let impares = [];
+    let quantidadePares = 0;
+    let quantidadeImpares = 0;
+
+    for (let i = 0; i < vetor.length; i++) {
+        if (vetor[i] % 2 === 0) {
+            pares.push(vetor[i]);
+            quantidadePares++;
+        } else {
+            impares.push(vetor[i]);
+            quantidadeImpares++;
+        }
+    }
+
+    console.log("Números pares:", pares);
+    console.log("Quantidade de números pares:", quantidadePares);
+    console.log("Números ímpares:", impares);
+    console.log("Quantidade de números ímpares:", quantidadeImpares);
+</script>

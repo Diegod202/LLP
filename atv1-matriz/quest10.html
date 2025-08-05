@@ -1,0 +1,14 @@
+<script>
+    let vetor = new Array(5);
+    for (let i = 0; i < vetor.length; i++) {
+        let entrada = prompt("Digite um número real " + (i + 1));
+        vetor[i] = parseFloat(entrada);
+    }
+    let maiorNum = vetor[0];
+    for (let i = 1; i < vetor.length; i++) {
+        if (vetor[i] > maiorNum) {
+            maiorNum = vetor[i];
+        }
+    }
+    console.log("O maior número é " + maiorNum);
+</script>

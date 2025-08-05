@@ -1,0 +1,18 @@
+<script>
+    let vetor = new Array(8);
+    for (let i = 0; i < vetor.length; i++) {
+        let entrada = prompt("Digite um número real " + (i + 1));
+        vetor[i] = parseFloat(entrada);
+    }
+    let posicaonegativa = -1;
+    for (let i = 0; i < vetor.length; i++) {
+        if (vetor[i] < 0) {
+            posicaonegativa = i;
+        }
+    }
+    if (posicaonegativa !== -1) {
+        console.log("A última posição com valor negativo é: " + posicaonegativa);
+    } else {
+        console.log("Não há valores negativos no vetor.");
+    }
+</script>

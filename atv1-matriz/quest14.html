@@ -1,0 +1,13 @@
+<script>
+    let vetor = new Array(7);
+    for (let i = 0; i < vetor.length; i++) {
+        let entrada = prompt("Digite um numero inteiro " + (i + 1));
+        vetor[i] = parseInt(entrada);
+    }
+    let soma = 0;
+    for (let i = 1; i < vetor.length; i+=2) {
+        
+            soma += vetor[i];
+    }
+    console.log("A soma dos valores nas posições ímpares é: " + soma);
+</script>

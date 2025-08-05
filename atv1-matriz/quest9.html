@@ -1,0 +1,15 @@
+<script>
+    let vetor = new Array(6);
+    for (let i = 0; i < vetor.length; i++) {
+        let entrada = prompt("Digite um número real " + (i + 1));
+        vetor[i] = parseFloat(entrada);
+    }
+    let soma = 0;
+    for (let i = 0; i < vetor.length; i++) {
+        if (vetor[i] %2 == 0) {
+            soma += vetor[i]
+            console.log(vetor[i]);
+        }
+    }
+    console.log("A soma dos valores pares é: " + soma.toFixed(2));
+</script>
