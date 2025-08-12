@@ -1,0 +1,40 @@
+<script>
+    const totalAlunos = 10;
+    const totalQuestoes = 8;
+    const notaMinima = 6;
+
+    const gabarito = prompt("Digite o gabarito (8 letras separadas por espaço):")
+      .trim().toUpperCase().split(" ");
+
+    if (gabarito.length !== totalQuestoes) {
+      alert("O gabarito deve conter exatamente 8 letras.");
+    } else {
+      let aprovados = 0;
+      let resultado = "";
+
+      for (let i = 0; i < totalAlunos; i++) {
+        const matricula = prompt(`Aluno ${i+1}: Digite o número de matrícula:`);
+        const respostas = prompt(`Aluno ${i+1}: Digite as respostas (8 letras separadas por espaço):`)
+          .trim().toUpperCase().split(" ");
+
+        if (respostas.length !== totalQuestoes) {
+          alert("As respostas devem conter exatamente 8 letras.");
+          i--; // repete o mesmo aluno
+          continue;
+        }
+
+        let nota = 0;
+        for (let j = 0; j < totalQuestoes; j++) {
+          if (respostas[j] === gabarito[j]) nota++;
+        }
+
+        if (nota >= notaMinima) aprovados++;
+        resultado += `Matrícula: ${matricula} - Nota: ${nota}\n`;
+      }
+
+      const porcentagem = (aprovados / totalAlunos) * 100;
+      resultado += `\nPorcentagem de aprovação: ${porcentagem.toFixed(2)}%`;
+
+      alert(resultado);
+    }
+  </script>

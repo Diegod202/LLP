@@ -1,0 +1,42 @@
+<script>
+    let codigos = [];
+    let estoque = [];
+
+    for (let i = 0; i < 10; i++) {
+      let cod = prompt("Digite o código do produto " + (i + 1) + ":");
+      codigos[i] = cod.trim();
+  
+      let qtd = prompt("Digite o estoque do produto " + (i + 1) + ":");
+      estoque[i] = parseInt(qtd);
+    }
+  
+    while (true) {
+      let codCliente = prompt("Digite o código do cliente (0 para sair):");
+      if (codCliente === "0") break;
+  
+      let codProduto = prompt("Digite o código do produto desejado:");
+      let qtdPedido = prompt("Digite a quantidade desejada:");
+      let qtd = parseInt(qtdPedido);
+
+      let pos = codigos.indexOf(codProduto);
+  
+      if (pos === -1) {
+        alert("Código inexistente");
+      } else {
+        if (estoque[pos] >= qtd) {
+
+          estoque[pos] -= qtd;
+          alert("Pedido atendido. Obrigado e volte sempre");
+        } else {
+          alert("Não temos estoque suficiente dessa mercadoria");
+        }
+      }
+    }
+
+    let resultado = "Estoque atualizado:\n";
+    for (let i = 0; i < 10; i++) {
+      resultado += "Produto " + codigos[i] + ": " + estoque[i] + "\n";
+    }
+  
+    alert(resultado);
+  </script>

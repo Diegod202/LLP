@@ -1,0 +1,45 @@
+<script>
+    let nomes = [];
+    let vendas = [];
+    let comissoesPercent = [];
+
+    for (let i = 0; i < 10; i++) {
+      nomes[i] = prompt("Digite o nome do vendedor " + (i + 1) + ":");
+      vendas[i] = parseFloat(prompt("Digite o total de vendas de " + nomes[i] + ":"));
+      comissoesPercent[i] = parseFloat(prompt("Digite o percentual de comissão de " + nomes[i] + " (ex: 5 para 5%):"));
+    }
+  
+    let comissoes = [];
+    let totalVendas = 0;
+    for (let i = 0; i < 10; i++) {
+      comissoes[i] = vendas[i] * (comissoesPercent[i] / 100);
+      totalVendas += vendas[i];
+    }
+
+    let maiorComissao = comissoes[0];
+    let menorComissao = comissoes[0];
+    let nomeMaior = nomes[0];
+    let nomeMenor = nomes[0];
+  
+    for (let i = 1; i < 10; i++) {
+      if (comissoes[i] > maiorComissao) {
+        maiorComissao = comissoes[i];
+        nomeMaior = nomes[i];
+      }
+      if (comissoes[i] < menorComissao) {
+        menorComissao = comissoes[i];
+        nomeMenor = nomes[i];
+      }
+    }
+
+    let relatorio = "Relatório de comissões:\n";
+    for (let i = 0; i < 10; i++) {
+      relatorio += nomes[i] + " vai receber R$ " + comissoes[i].toFixed(2) + "\n";
+    }
+  
+    relatorio += "\nTotal de vendas: R$ " + totalVendas.toFixed(2);
+    relatorio += "\nMaior comissão: R$ " + maiorComissao.toFixed(2) + " - " + nomeMaior;
+    relatorio += "\nMenor comissão: R$ " + menorComissao.toFixed(2) + " - " + nomeMenor;
+  
+    alert(relatorio);
+  </script>

@@ -1,0 +1,33 @@
+<script>
+    let vetor = [];
+
+    for (let i = 0; i < 9; i++) {
+      let num = prompt("Digite o número inteiro " + (i + 1) + ":");
+      vetor[i] = parseInt(num);
+    }
+
+    let resultado = "";
+
+    for (let i = 0; i < 9; i++) {
+      let n = vetor[i];
+      let divisor = 0;
+
+      if (n > 1) {
+        for (let j = 1; j <= n; j++) {
+          if (n % j === 0) {
+            divisor++;
+          }
+        }
+
+        if (divisor === 2) {
+          resultado += "Número primo " + n + " na posição " + i + "\n";
+        }
+      }
+    }
+
+    if (resultado === "") {
+      alert("Nenhum número primo encontrado.");
+    } else {
+      alert(resultado);
+    }
+  </script>

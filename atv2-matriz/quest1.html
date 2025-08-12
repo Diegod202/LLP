@@ -1,0 +1,20 @@
+<script>
+    let carro = ["fusca", "GOL", "celta", "astra", "monza"];
+    let consumo = [9, 12, 8, 14, 13];
+
+    let maisEconomico = 0;
+
+    for (let i = 1; i < consumo.length; i++) {
+        if (consumo[i] > consumo[maisEconomico]) {
+            maisEconomico = i;
+        }
+    }
+
+    console.log("Carro mais econômico: " + carro[maisEconomico] + " com consumo de " + consumo[maisEconomico] + " km/l");
+
+    console.log("Consumo para percorrer 1000 km:");
+    for (let i = 0; i < carro.length; i++) {
+        let litros = 1000 / consumo[i];
+        console.log(carro[i] + ": " + litros.toFixed(1) + " litros");
+    }
+</script>

@@ -1,0 +1,46 @@
+<script>
+
+function lerNumero(pos, total) {
+  let num;
+  do {
+    num = parseInt(prompt(`Digite o número inteiro para a posição ${pos} de ${total}:`), 10);
+  } while (isNaN(num));
+  return num;
+}
+
+const vetor1 = [];
+const vetor2 = [];
+
+alert("Digite 10 números inteiros para o primeiro vetor:");
+for (let i = 0; i < 10; i++) {
+  vetor1.push(lerNumero(i + 1, 10));
+}
+
+alert("Digite 5 números inteiros para o segundo vetor (divisores):");
+for (let i = 0; i < 5; i++) {
+  vetor2.push(lerNumero(i + 1, 5));
+}
+
+console.log("Num", ...vetor1);
+console.log(...Array.from({ length: 10 }, (_, i) => i + 1));
+console.log("Divis", ...vetor2);
+console.log(...Array.from({ length: 5 }, (_, i) => i + 1));
+console.log("");
+
+for (let i = 0; i < vetor1.length; i++) {
+  const num = vetor1[i];
+  console.log(`Número ${num}`);
+  let divisoresEncontrados = false;
+  for (let j = 0; j < vetor2.length; j++) {
+    const div = vetor2[j];
+    if (div !== 0 && num % div === 0) {
+      console.log(`Divisível por ${div} na posição ${j + 1}`);
+      divisoresEncontrados = true;
+    }
+  }
+  if (!divisoresEncontrados) {
+    console.log("Não possui divisores no segundo vetor");
+  }
+}
+
+</script>

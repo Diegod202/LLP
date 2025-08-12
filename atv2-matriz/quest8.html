@@ -1,0 +1,58 @@
+<script>
+    
+  let nomes = [];
+  let salarios = [];
+  let tempos = [];
+
+  for (let i = 0; i < 5; i++) {
+    let nome = prompt("Digite o nome do funcionário " + (i + 1));
+    let salario = parseFloat(prompt("Digite o salário de " + nome));
+    let tempo = parseInt(prompt("Digite o tempo de serviço (em anos) de " + nome));
+
+    nomes.push(nome);
+    salarios.push(salario);
+    tempos.push(tempo);
+  }
+
+  console.log("=== FUNCIONÁRIOS SEM AUMENTO ===");
+
+  for (let i = 0; i < 5; i++) {
+    let salario = salarios[i];
+    let tempo = tempos[i];
+    let aumento = 0;
+
+    if (salario < 800 && tempo > 5) {
+      aumento = 0.35; // 35%
+    } else if (tempo > 5) {
+      aumento = 0.25; // 25%
+    } else if (salario < 800) {
+      aumento = 0.15; // 15%
+    }
+
+    if (aumento == 0) {
+
+      console.log(nomes[i]);
+    }
+  }
+
+  console.log("\n=== FUNCIONÁRIOS COM AUMENTO ===");
+
+  for (let i = 0; i < 5; i++) {
+    let salario = salarios[i];
+    let tempo = tempos[i];
+    let aumento = 0;
+
+    if (salario < 800 && tempo > 5) {
+      aumento = 0.35;
+    } else if (tempo > 5) {
+      aumento = 0.25; 
+    } else if (salario < 800) {
+      aumento = 0.15; 
+    }
+
+    if (aumento > 0) {
+      let novoSalario = salario + (salario * aumento);
+      console.log(nomes[i] + " - Novo salário: R$ " + novoSalario.toFixed(2));
+    }
+  }
+</script>

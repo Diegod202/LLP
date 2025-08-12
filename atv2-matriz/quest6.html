@@ -1,0 +1,31 @@
+<script>
+let alunos = new Array(7);
+let media = new Array(7);
+let maiormed = 0;
+let quantotirar = []
+for (let i = 0; i < alunos.length; i++) {
+    let entrada = prompt("Digite o nome do aluno " + (i + 1));
+    let entrada2 = prompt("Digite a media desse aluno " + (i + 1));
+
+    alunos[i] = entrada; 
+    media[i] = parseFloat(entrada2);
+}
+
+for (let i = 0; i < 7; i++) {
+    if (media[i] > maiormed) {
+        maiormed = media[i];
+    }
+}
+console.log("A maior média é: " + maiormed);
+
+
+for (let j = 0; j < alunos.length; j++) {
+    if (media[j] < 7) {
+        let notaNecessaria = 10 - media[j];
+        quantotirar.push(notaNecessaria);
+        console.log(alunos[j] + " precisa tirar no mínimo " + notaNecessaria.toFixed(2) + " no exame final para ser aprovado.");
+    }
+}
+
+
+</script>
