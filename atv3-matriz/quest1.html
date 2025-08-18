@@ -1,0 +1,18 @@
+<script>
+    vetor = new Array(5)
+    for(let i = 0; i < vetor.length; i++){
+        let entrada = prompt(`Digite o ${i + 1}º número:`);
+        vetor[i] = parseFloat(entrada);
+    }
+    let codigo = parseInt(prompt("Digite um código inteiro:"));
+
+    if(codigo == 1){
+        alert("Numeros digitados: \n" + vetor)
+    }else if (codigo === 2) {
+        alert("Números em ordem inversa:\n" + vetor.reverse().join(", "));
+    }else{
+        alert ("Encerrando codigo")
+        exit
+    }
+
+</script>

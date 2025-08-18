@@ -1,0 +1,92 @@
+<script>
+    let codigos = new Array(10);
+    let saldos = new Array(10);
+
+    for (let i = 0; i < 10; i++) {
+        let codigoValido = false;
+
+        while (!codigoValido) {
+            let cod = parseInt(prompt(`Digite o código da ${i + 1}ª conta (sem repetição):`));
+            let repetido = false;
+
+            for (let j = 0; j < i; j++) {
+                if (codigos[j] === cod) {
+                    repetido = true;
+                    break;
+                }
+            }
+
+            if (!repetido) {
+                codigos[i] = cod;
+                codigoValido = true;
+            } else {
+                alert("Código repetido. Digite outro.");
+            }
+        }
+
+        saldos[i] = parseFloat(prompt(`Digite o saldo da conta ${codigos[i]}:`));
+    }
+
+    let opcao;
+    do {
+        opcao = parseInt(prompt(
+            "Menu:\n1. Efetuar depósito\n2. Efetuar saque\n3. Consultar ativo bancário\n4. Finalizar"
+        ));
+
+        if (opcao === 1) {
+            let cod = parseInt(prompt("Digite o código da conta para depósito:"));
+            let indice = -1;
+
+            for (let i = 0; i < 10; i++) {
+                if (codigos[i] === cod) {
+                    indice = i;
+                    break;
+                }
+            }
+
+            if (indice === -1) {
+                alert("Conta não encontrada.");
+            } else {
+                let valor = parseFloat(prompt("Digite o valor do depósito:"));
+                saldos[indice] += valor;
+                alert("Depósito realizado. Novo saldo: R$ " + saldos[indice].toFixed(2));
+            }
+
+        } else if (opcao === 2) {
+            let cod = parseInt(prompt("Digite o código da conta para saque:"));
+            let indice = -1;
+
+            for (let i = 0; i < 10; i++) {
+                if (codigos[i] === cod) {
+                    indice = i;
+                    break;
+                }
+            }
+
+            if (indice === -1) {
+                alert("Conta não encontrada.");
+            } else {
+                let valor = parseFloat(prompt("Digite o valor do saque:"));
+                if (valor <= saldos[indice]) {
+                    saldos[indice] -= valor;
+                    alert("Saque realizado. Novo saldo: R$ " + saldos[indice].toFixed(2));
+                } else {
+                    alert("Saldo insuficiente.");
+                }
+            }
+
+        } else if (opcao === 3) {
+            let total = 0;
+            for (let i = 0; i < 10; i++) {
+                total += saldos[i];
+            }
+            alert("Ativo bancário total: R$ " + total.toFixed(2));
+
+        } else if (opcao === 4) {
+            alert("Programa finalizado.");
+        } else {
+            alert("Opção inválida.");
+        }
+
+    } while (opcao !== 4);
+</script>

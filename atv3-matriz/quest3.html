@@ -1,0 +1,52 @@
+<script>
+    let P = new Array(5); 
+    let I = new Array(5); 
+    let posP = 0;
+    let posI = 0;
+
+    for (let i = 0; i < 15; i++) {
+        let num = parseInt(prompt(`Digite o ${i + 1}º número:`));
+
+        if (num % 2 === 0) {
+            P[posP] = num;
+            posP++;
+
+            if (posP === 5) {
+                let textoP = "Vetor P cheio:";
+                for (let j = 0; j < 5; j++) {
+                    textoP += " " + P[j];
+                }
+                alert(textoP);
+                posP = 0; 
+            }
+        } else {
+            I[posI] = num;
+            posI++;
+
+            if (posI === 5) {
+                let textoI = "Vetor I cheio:";
+                for (let j = 0; j < 5; j++) {
+                    textoI += " " + I[j];
+                }
+                alert(textoI);
+                posI = 0; 
+            }
+        }
+    }
+
+    if (posI > 0) {
+        let textoI = "Vetor I restante:";
+        for (let j = 0; j < posI; j++) {
+            textoI += " " + I[j];
+        }
+        alert(textoI);
+    }
+
+    if (posP > 0) {
+        let textoP = "Vetor P restante:";
+        for (let j = 0; j < posP; j++) {
+            textoP += " " + P[j];
+        }
+        alert(textoP);
+    }
+</script>

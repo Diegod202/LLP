@@ -1,0 +1,39 @@
+<script>
+    const NUM_PRODUTOS = 10;
+    let precos = [];
+    let quantidades = [];
+    let totais = [];
+
+    let totalGeral = 0;
+    let maisVendido = 0;
+    let posicaoMaisVendido = 0;
+
+    for (let i = 0; i < NUM_PRODUTOS; i++) {
+        let preco = parseFloat(prompt(`Produto ${i + 1} - Preço unitário:`));
+        let quantidade = parseInt(prompt(`Produto ${i + 1} - Quantidade vendida:`));
+
+        precos[i] = preco;
+        quantidades[i] = quantidade;
+        totais[i] = preco * quantidade;
+
+        totalGeral += totais[i];
+
+        if (totais[i] > maisVendido) {
+            maisVendido = totais[i];
+            posicaoMaisVendido = i;
+        }
+    }
+
+    let comissao = totalGeral * 0.05;
+
+    let relatorio = "";
+    for (let i = 0; i < NUM_PRODUTOS; i++) {
+        relatorio += `Produto ${i + 1}: Qtde=${quantidades[i]} Unit=${precos[i].toFixed(2)} Total=${totais[i].toFixed(2)}\n`;
+    }
+
+    relatorio += `\nTotal vendido: ${totalGeral.toFixed(2)}`;
+    relatorio += `\nComissão (5%): ${comissao.toFixed(2)}`;
+    relatorio += `\nMais vendido: ${maisVendido.toFixed(2)} (posição ${posicaoMaisVendido + 1})`;
+
+    alert(relatorio);
+</script>
